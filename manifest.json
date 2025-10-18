@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "Lightspeed Filter Agent",
+  "description": "Lightspeed Filter Agent for Chrome",
+  "version": "4.2.2.1758745699",
+  "options_page": "options.html",
+  "icons": {
+    "16": "icon-16.png",
+    "128": "icon-128.png"
+  },
+  "permissions": [
+    "webRequest",
+    "idle",
+    "background",
+    "tabs",
+    "storage",
+    "history",
+    "webRequestBlocking",
+    "identity",
+    "identity.email",
+    "management",
+    "enterprise.deviceAttributes",
+    "enterprise.networkingAttributes",
+    "proxy",
+    "bookmarks"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "all_frames": true,
+      "js": [
+        "content.js"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "blocked.png"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  },
+  "externally_connectable": {
+    "ids": [
+      "adkcpkpghahmbopkjchobieckeoaoeem",
+      "egnmgclkeiioginamdjpnglaooajmcjm"
+    ]
+  },
+  "incognito": "spanning",
+  "update_url": "https://lsrelay-extensions-production.s3.amazonaws.com/chrome-filter/7e9682e79e7b5120b2f542143acf429dc96c25d6f4a21e64747f2927f0f42deb/v3/ChromeFilter.xml"
+}
